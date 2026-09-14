@@ -8,6 +8,13 @@
     <!-- Site Icon (Favicon) -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
     
+    <meta name="description" content="Our tools are designed to simplify and enhance your experience with WOA devices.">
+    <meta property="og:title" content="WOA Tools Official">
+    <meta property="og:description" content="Our tools are designed to simplify and enhance your experience with WOA devices.">
+    <meta property="og:url" content="https://misha803.github.io/WOA-Tools/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://misha803.github.io/WOA-Tools/preview.png">
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,9 +35,14 @@
             overflow-x: hidden;
             font-family: 'Inter', sans-serif;
         }
+
+        html {
+            scrollbar-gutter: stable;
+        }
         
         #plasma-canvas, #stars-canvas {
-            position: fixed; inset: 0; width: 100%; height: 100%;
+            position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh; height: 100svh;
             pointer-events: none; z-index: 0;
         }
         #plasma-canvas { opacity: 0.88; }
@@ -66,13 +78,14 @@
 
     <!-- Top Nav -->
     <nav class="w-full pt-8 pb-4 px-6 relative z-50">
-        <div class="max-w-7xl mx-auto flex justify-center md:justify-start items-center space-x-6 text-sm font-medium text-gray-400">
-            <a href="https://github.com/Misha803/WOA-Tools" target="_blank" class="hover:text-white transition duration-200">GitHub Repo</a>
+        <div class="max-w-7xl mx-auto flex flex-nowrap justify-center md:justify-start items-center gap-x-2.5 sm:gap-x-6 text-[0.7rem] sm:text-sm font-medium text-gray-400">
+            <a href="https://github.com/Misha803/WOA-Tools" target="_blank" class="hover:text-white transition duration-200 whitespace-nowrap">GitHub Repo</a>
             <span class="text-gray-700">|</span>
-            <a href="https://t.me/woatools" target="_blank" class="hover:text-white transition duration-200">Channel</a>
-            <a href="https://t.me/woatools_chat" target="_blank" class="hover:text-white transition duration-200">Discussion</a>
+            <a href="https://t.me/woatools" target="_blank" class="hover:text-white transition duration-200 whitespace-nowrap">Channel</a>
             <span class="text-gray-700">|</span>
-            <a href="https://t.me/Misha_803" target="_blank" class="hover:text-white transition duration-200">Contact me</a>
+            <a href="https://t.me/woatools_chat" target="_blank" class="hover:text-white transition duration-200 whitespace-nowrap">Discussion</a>
+            <span class="text-gray-700">|</span>
+            <a href="https://t.me/Misha_803" target="_blank" class="hover:text-white transition duration-200 whitespace-nowrap">Contact me</a>
         </div>
     </nav>
 
@@ -83,7 +96,7 @@
         </div>
         <h1 class="text-6xl md:text-8xl font-extrabold tracking-tight mb-4 drop-shadow-2xl text-white">WOA Tools</h1>
         <p class="text-lg md:text-xl text-gray-300 mb-10 font-light drop-shadow-md max-w-2xl">
-            Our tools are made to simplify and enhance your WOA devices experience <span class="text-blue-400">⚡️</span>
+            Our tools are designed to simplify and enhance your experience with WOA devices <span class="text-blue-400">⚡️</span>
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md">
             <a href="#tools" class="w-full sm:w-auto px-8 py-3.5 bg-blue-600 hover:bg-blue-500 hover:scale-[1.02] active:scale-95 text-white font-semibold rounded-2xl transition-all duration-300 shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:shadow-[0_0_30px_rgba(37,99,235,0.6)]">
@@ -96,13 +109,13 @@
     <section id="tools" class="py-12 px-6 max-w-7xl mx-auto relative z-10 mb-12">
         <div class="mb-8">
             <h2 class="text-3xl font-bold mb-2 text-white text-center md:text-left">Currently Supported</h2>
-            <p class="text-gray-400 text-center md:text-left mb-6">Fetching live data and descriptions directly from GitHub.</p>
+            <p class="text-gray-400 text-center md:text-left mb-6">Fetching live version and release data directly from GitHub.</p>
             
             <div class="flex flex-wrap justify-center md:justify-start gap-3">
                 <button onclick="filterTools('all')" class="filter-btn active px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 hover:scale-105 active:scale-95 bg-blue-600 text-white border border-blue-500 shadow-lg shadow-blue-500/20" data-filter="all">All Tools</button>
                 <button onclick="filterTools('woa')" class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105 active:scale-95 bg-white/5 text-gray-400 border border-white/10 hover:bg-white/10 hover:text-white hover:border-white/20" data-filter="woa">WOA Devices</button>
                 <button onclick="filterTools('general')" class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105 active:scale-95 bg-white/5 text-gray-400 border border-white/10 hover:bg-white/10 hover:text-white hover:border-white/20" data-filter="general">Any Windows</button>
-                <button onclick="filterTools('pc')" class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105 active:scale-95 bg-white/5 text-gray-400 border border-white/10 hover:bg-white/10 hover:text-white hover:border-white/20" data-filter="pc">PC Utility</button>
+                <button onclick="filterTools('pc')" class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105 active:scale-95 bg-white/5 text-gray-400 border border-white/10 hover:bg-white/10 hover:text-white hover:border-white/20" data-filter="pc">PC Only</button>
             </div>
         </div>
         
@@ -191,6 +204,35 @@
             
             <!-- Left Column: FAQ -->
             <div class="lg:w-2/3 w-full flex flex-col gap-3">
+
+                <details class="group w-full bg-white/[0.02] border border-white/10 rounded-2xl px-5 py-4 hover:bg-white/[0.04] hover:border-blue-500/30 transition-all duration-300 cursor-pointer">
+                    <summary class="flex justify-between w-full items-center font-semibold text-white">
+                        What does "WOA" mean here?
+                        <span class="transition-transform duration-200 text-gray-500 group-hover:text-blue-400">
+                            <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </summary>
+                    <div>
+                        <div class="text-gray-400 text-sm mt-4 leading-relaxed border-t border-white/10 pt-4">
+                            "WOA" here means Windows ported onto Android phones and tablets (e.g. the Xiaomi Pad 5) - not official ARM Windows laptops like the Surface Pro X or Snapdragon X Elite. Tools tagged <strong>WOA Devices</strong> are specifically for that ported-phone/tablet setup. Tools tagged <strong>Any Windows</strong> work on any Windows install, ARM or x64, laptop or phone.
+                        </div>
+                    </div>
+                </details>
+                
+                <details class="group w-full bg-white/[0.02] border border-white/10 rounded-2xl px-5 py-4 hover:bg-white/[0.04] hover:border-blue-500/30 transition-all duration-300 cursor-pointer">
+                    <summary class="flex justify-between w-full items-center font-semibold text-white">
+                        Why "Official"?
+                        <span class="transition-transform duration-200 text-gray-500 group-hover:text-blue-400">
+                            <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </summary>
+                    <div>
+                        <div class="text-gray-400 text-sm mt-4 leading-relaxed border-t border-white/10 pt-4">
+                            "Official" in our name doesn't mean these tools were made by Microsoft. It refers to this being the original site/channel/repository, not a copy or reupload of it - that's what the name meant when the channel was created, and it's meant that ever since.
+                        </div>
+                    </div>
+                </details>
+
                 <details class="group w-full bg-white/[0.02] border border-white/10 rounded-2xl px-5 py-4 hover:bg-white/[0.04] hover:border-blue-500/30 transition-all duration-300 cursor-pointer">
                     <summary class="flex justify-between w-full items-center font-semibold text-white">
                         Why is Windows Defender blocking the app?
@@ -198,7 +240,6 @@
                             <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><polyline points="6 9 12 15 18 9"/></svg>
                         </span>
                     </summary>
-
                     <div>
                         <div class="text-gray-400 text-sm mt-4 leading-relaxed border-t border-white/10 pt-4">
                             Because these tools are self-signed and modify system, Windows Defender sometimes flags them as unrecognized. If you are having trouble launching a tool, <a href="#" onclick="openDefenderModal(event)" class="text-blue-400 hover:text-blue-300 font-medium underline underline-offset-2 transition">Click here for the quick fix!</a>
@@ -254,7 +295,7 @@
                     </summary>
                     <div>
                         <div class="text-gray-400 text-sm mt-4 leading-relaxed border-t border-white/10 pt-4">
-                            You can contact me anytime directly on Telegram at <a href="https://t.me/Misha_803" target="_blank" class="text-blue-400 hover:text-blue-300 font-medium underline underline-offset-2 transition">@Misha_803</a>. I'll do my best to assist you with any questions or issues regarding the tools!
+                            You can contact me anytime directly on Telegram at <a href="https://t.me/Misha_803" target="_blank" class="text-blue-400 hover:text-blue-300 font-medium underline underline-offset-2 transition">@Misha_803</a>. I'll do my best to assist you with any questions or issues regarding the tools! Or you can <a href="#" onclick="openBugModal(event)" class="text-red-400 hover:text-red-300 font-medium underline underline-offset-2 transition">report a bug right here</a>!
                         </div>
                     </div>
                 </details>
@@ -312,14 +353,70 @@
         </div>
     </div>
 
+    <!-- MODAL POPUP FOR BUG REPORTS -->
+    <div id="bug-modal" class="modal-overlay fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="modal-content bg-[#0a0f1c] border border-white/10 w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-6 py-4 border-b border-white/10 flex justify-between items-center bg-white/5">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    Report a Bug
+                </h3>
+                <button onclick="closeBugModal()" class="text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 p-2 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <form onsubmit="submitBugReport(event)" class="p-6 flex flex-col gap-4">
+                
+                <div class="relative" id="dropdown-container">
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Which tool has the bug?</label>
+                    <div onclick="toggleDropdown()" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white hover:border-blue-500/50 transition-colors cursor-pointer flex justify-between items-center group">
+                        <span id="dropdown-selected">WOA Toolbox</span>
+                        <svg class="w-4 h-4 text-gray-400 group-hover:text-blue-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    
+                    <div id="dropdown-menu" class="hidden absolute z-50 w-full mt-2 bg-[#0f172a] border border-white/10 rounded-xl shadow-2xl overflow-y-auto max-h-48 flex-col backdrop-blur-xl">
+                        <div onclick="selectTool('WOA Toolbox')" class="px-4 py-3 hover:bg-blue-600/20 hover:text-blue-300 text-gray-300 cursor-pointer transition-colors border-b border-white/5">WOA Toolbox</div>
+                        <div onclick="selectTool('USB Mode Control')" class="px-4 py-3 hover:bg-blue-600/20 hover:text-blue-300 text-gray-300 cursor-pointer transition-colors border-b border-white/5">USB Mode Control</div>
+                        <div onclick="selectTool('boot.img Auto-Flasher')" class="px-4 py-3 hover:bg-blue-600/20 hover:text-blue-300 text-gray-300 cursor-pointer transition-colors border-b border-white/5">boot.img Auto-Flasher</div>
+                        <div onclick="selectTool('QuickRotate V6')" class="px-4 py-3 hover:bg-blue-600/20 hover:text-blue-300 text-gray-300 cursor-pointer transition-colors border-b border-white/5">QuickRotate V6</div>
+                        <div onclick="selectTool('PowerStateControl')" class="px-4 py-3 hover:bg-blue-600/20 hover:text-blue-300 text-gray-300 cursor-pointer transition-colors border-b border-white/5">PowerStateControl</div>
+                        <div onclick="selectTool('OptimizedTaskbarControl')" class="px-4 py-3 hover:bg-blue-600/20 hover:text-blue-300 text-gray-300 cursor-pointer transition-colors border-b border-white/5">OptimizedTaskbarControl</div>
+                        <div onclick="selectTool('StA Shortcuts Manager')" class="px-4 py-3 hover:bg-blue-600/20 hover:text-blue-300 text-gray-300 cursor-pointer transition-colors border-b border-white/5">StA Shortcuts Manager</div>
+                        <div onclick="selectTool('ModemHide')" class="px-4 py-3 hover:bg-blue-600/20 hover:text-blue-300 text-gray-300 cursor-pointer transition-colors border-b border-white/5">ModemHide</div>
+                        <div onclick="selectTool('DriveLetterAssigner')" class="px-4 py-3 hover:bg-blue-600/20 hover:text-blue-300 text-gray-300 cursor-pointer transition-colors">DriveLetterAssigner</div>
+                    </div>
+                    
+                    <input type="hidden" id="bug-tool" value="WOA Toolbox">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Describe the issue</label>
+                    <textarea id="bug-desc" required placeholder="Please provide details (minimum 20 characters)..." rows="4" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors resize-none"></textarea>
+                    
+                    <p id="bug-error" class="hidden text-red-400 text-xs mt-2 flex items-center gap-1">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Please type at least 20 characters to describe the bug.
+                    </p>
+                </div>
+                
+                <button type="submit" class="mt-2 w-full py-3 bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white font-semibold rounded-xl transition-all duration-300 border border-red-500/50 flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
+                    Continue to GitHub Issues
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- Canvas Animations -->
     <script>
         (function(){
             const cv=document.getElementById('stars-canvas'),ctx=cv.getContext('2d');
             let W,H;
             const S=Array.from({length:130},()=>({x:Math.random(),y:Math.random(),r:Math.random()*.8+.15,base:Math.random()*.35+.08,ts:Math.random()*.02+.007,to:Math.random()*Math.PI*2}));
-            function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
-            resize();window.addEventListener('resize',resize);
+            function resize(){W=cv.width=cv.clientWidth;H=cv.height=cv.clientHeight;}
+            resize();
+            window.addEventListener('resize',resize);
             let t=0;
             function draw(){ctx.clearRect(0,0,W,H);t+=.016;S.forEach(s=>{const a=s.base*(0.5+0.5*Math.sin(t*s.ts*60+s.to));ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(155,200,255,${a})`;ctx.fill();});requestAnimationFrame(draw);}
             draw();
@@ -330,8 +427,9 @@
             let W,H,t=0;
             const hues=[210,220,195,235,205,215,200]; 
             const B=Array.from({length:7},(_,i)=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0004,vy:(Math.random()-.5)*.0004,r:.2+Math.random()*.17,hue:hues[i],po:Math.random()*Math.PI*2,ps:Math.random()*.005+.003}));
-            function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
-            resize();window.addEventListener('resize',resize);
+            function resize(){W=cv.width=cv.clientWidth;H=cv.height=cv.clientHeight;}
+            resize();
+            window.addEventListener('resize',resize);
             function draw(){
                 ctx.clearRect(0,0,W,H);t+=.0035;
                 B.forEach((b,i)=>{
@@ -361,55 +459,55 @@
                 id: 'woa', category: 'woa', name: 'WOA Toolbox', 
                 api: 'https://api.github.com/repos/Misha803/WOA-Tools/releases/tags/WOA-ToolBox', 
                 url: 'https://github.com/Misha803/WOA-Tools/releases/tag/WOA-ToolBox', 
-                description: `• A utility that lets you easily access and run the latest version of any of my WOA tools.\n• Requires internet connection to download/update tools etc. (Has Offline Mode).\n• Includes an auto-update feature that keeps itself and all tools up to date automatically.` 
+                description: `• Gives you one launcher to run and auto-update all of my WOA tools, without downloading each individually.\n• Requires an internet connection to fetch/update tools - has an offline mode for tools already downloaded.\n• Auto-updates itself and every tool it manages.` 
             },
             { 
                 id: 'usb', category: 'woa', name: 'USB Mode Control', 
                 api: 'https://api.github.com/repos/Misha803/WOA-Tools/releases/tags/USB-Host-Mode-Control', 
                 url: 'https://github.com/Misha803/WOA-Tools/releases/tag/USB-Host-Mode-Control', 
-                description: `• A tool that lets you easily switch USB mode between HOST and DEVICE (enable or disable USB host mode) on your WOA device.` 
+                description: `• Lets you switch USB mode between HOST and DEVICE on a WOA device (toggle USB host mode on or off).\n• Use this if USB peripherals aren't being detected, or your device needs to be seen as a USB device by a PC again.` 
             },
             { 
                 id: 'boot', category: 'woa', name: 'boot.img Auto-Flasher', 
                 api: 'https://api.github.com/repos/Misha803/WOA-Tools/releases/tags/boot.img-Auto-Flasher', 
                 url: 'https://github.com/Misha803/WOA-Tools/releases/tag/boot.img-Auto-Flasher', 
-                description: `• Use it to easily set up Android boot.img auto-flashing on Windows boot or when the battery is low (<15% / 20%).\n• Requires StA/sdd installed (to be able to flash Android boot.img ofc)` 
+                description: `• Lets you set up automatic Android boot.img flashing on your WOA device, either on every Windows boot or when battery drops below a threshold you set (10%-30%).\n• Requires StA/sdd installed - that's what performs the actual flash.`
             },
             { 
                 id: 'rotate', category: 'woa general', name: 'QuickRotate V6', 
                 api: 'https://api.github.com/repos/ArKT-7/QuickRotate/releases/latest', 
                 url: 'https://github.com/ArKT-7/QuickRotate/releases/latest', 
-                description: `• QuickRotate lets you easily change screen orientation on your device – just 1 click to rotate✨\n• I don't really know why V5 was skipped\n• This update was fully done by @ArKT_7` 
+                description: `• Rotate screen orientation with one click - works on any Windows device.✨\n• This update was fully done by @ArKT_7`
             },
             { 
                 id: 'power', category: 'woa general', name: 'PowerStateControl', 
                 api: 'https://api.github.com/repos/Misha803/WOA-Tools/releases/tags/PowerStateControl', 
                 url: 'https://github.com/Misha803/WOA-Tools/releases/tag/PowerStateControl', 
-                description: `• A tool that lets you easily toggle HIBERNATION and FAST STARTUP on your device.\n⚠️ It's not recommended to turn on HIBERNATION and FAST STARTUP on WOA devices, as they may not function properly and can interfere with resizing the Windows partition.` 
+                description: `• Toggle Hibernation, Fast Startup, and Page File (Swap) on any Windows device.\n⚠️ Hibernation & Fast Startup: recommended to always keep these disabled on WOA - they don't function on ported devices and can cause system bugs.\n• Page File: only disable when you need to resize your Windows partition, then safely re-enable it after.\n• Standard PCs and native ARM laptops aren't affected and can safely leave all of these enabled.`
             },
             { 
                 id: 'taskbar', category: 'woa general', name: 'OptimizedTaskbarControl', 
                 api: 'https://api.github.com/repos/Misha803/WOA-Tools/releases/tags/Optimized-Taskbar-Control', 
                 url: 'https://github.com/Misha803/WOA-Tools/releases/tag/Optimized-Taskbar-Control', 
-                description: `• A tool that allows you to easily enable or disable Tablet Optimized Taskbar on Windows 11 devices.` 
+                description: `• Lets you easily toggle the Tablet Optimized Taskbar on any Windows 11 device.` 
             },
             { 
                 id: 'sta', category: 'woa', name: 'StA Shortcuts Manager', 
                 api: 'https://api.github.com/repos/Alexey-Proger/staShortcutsManager/releases/latest', 
                 url: 'https://github.com/Alexey-Proger/staShortcutsManager/releases/latest', 
-                description: `• A tool that lets you easily create custom shortcuts for StA.exe with your own boot.img and icon files.` 
+                description: `• Lets you create custom shortcuts for StA.exe with your own boot.img and icon files - for WOA devices that use StA to boot to Android.` 
             },
             { 
                 id: 'modem', category: 'woa', name: 'ModemHide', 
                 api: 'https://api.github.com/repos/Misha803/WOA-Tools/releases/tags/ModemHide', 
                 url: 'https://github.com/Misha803/WOA-Tools/releases/tag/ModemHide', 
-                description: `• This simple tool will help you easily hide the modem partition by unassigning its drive letter.\n• This is recommended because this drive should not be modified, while some apps may try to write to it.\n• Use this tool directly on your WOA device.\n• I’m not sure why it’s still needed to be honest, but as far as I know, some devices still don’t have the modem partition hidden by default, so maybe it will be useful.` 
+                description: `• Hide a WOA device's modem partition by unassigning its drive letter, so it doesn't show up as writable.\n• Recommended because this partition shouldn't be modified - some apps try to write to it if it's visible.\n• Some devices don't hide the modem partition by default, so this tool covers those cases.`
             },
             { 
                 id: 'drive', category: 'pc', name: 'DriveLetterAssigner', 
                 api: 'https://api.github.com/repos/Misha803/WOA-Tools/releases/tags/DriveLetterAssigner', 
                 url: 'https://github.com/Misha803/WOA-Tools/releases/tag/DriveLetterAssigner', 
-                description: `• This simple tool will help you easily assign drive letters to the WIN and ESP partitions of your WOA device\n• Use this tool while installing Windows, updating drivers etc on your WOA device` 
+                description: `• Lets you easily assign drive letters to the WIN and ESP partitions of your WOA device.\n• Run this on your PC while the device is connected in USB mass-storage (MSC) mode.\n• Use during Windows installation or when updating drivers.` 
             }
         ];
 
@@ -447,27 +545,90 @@
         }
 
         // Opens Defender Fix instructions
-        const defenderFixMarkdown = `If you're downloading a file from our channel/GitHub repo and Windows blocks it by default, here's how to mark it as safe:
-
-**➡️ Step-by-step:**
-1. **Right-click** the downloaded file
-2. Select **Properties**
-3. At the bottom of the window, check the box **"Unblock"**
-4. Click **Apply → OK**
-
-*This tells Windows that the file is safe to use and removes the "blocked" status caused by downloading from the internet.*`;
+        const defenderFixHtml = `If you're downloading a file from our Channel, Site or GitHub repo and Windows blocks it by default, here's how to mark it as safe:
+        <br><br>
+        <strong>➡️ Step-by-step:</strong>
+        <ol class="list-decimal list-inside space-y-1 mt-2">
+        <li><strong>Right-click</strong> the downloaded file</li>
+        <li>Select <strong>Properties</strong></li>
+        <li>At the bottom of the window, check the box <strong>"Unblock"</strong></li>
+        <li>Click <strong>Apply → OK</strong></li>
+        </ol>
+        <br>
+        This tells Windows that the file is safe to use and removes the "blocked" status caused by <em>downloading from the internet.</em>`;
 
         function openDefenderModal(e) {
             if (e) e.preventDefault(); // Stop page from scrolling to top
             document.getElementById('modal-title').innerText = "❗ Trouble launching a downloaded tool? (Defender Fix)";
-            document.getElementById('modal-body').innerHTML = marked.parse(defenderFixMarkdown);
+            document.getElementById('modal-body').innerHTML = defenderFixHtml;
             document.getElementById('changelog-modal').classList.add('open');
-            document.body.style.overflow = 'hidden'; 
+            document.body.style.overflow = 'hidden';
         }
 
         function closeModal() {
             document.getElementById('changelog-modal').classList.remove('open');
             document.body.style.overflow = '';
+        }
+
+        // --- CUSTOM DROPDOWN LOGIC ---
+        function toggleDropdown() {
+            const menu = document.getElementById('dropdown-menu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+
+        function selectTool(toolName) {
+            document.getElementById('dropdown-selected').innerText = toolName;
+            document.getElementById('bug-tool').value = toolName;
+            toggleDropdown();
+        }
+
+        document.addEventListener('click', function(e) {
+            const container = document.getElementById('dropdown-container');
+            const menu = document.getElementById('dropdown-menu');
+            if (container && !container.contains(e.target) && !menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex');
+            }
+        });
+
+        // --- BUG MODAL LOGIC ---
+        function openBugModal(e) {
+            if(e) e.preventDefault();
+            document.getElementById('bug-modal').classList.add('open');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeBugModal() {
+            document.getElementById('bug-modal').classList.remove('open');
+            document.body.style.overflow = '';
+            document.getElementById('bug-error').classList.add('hidden');
+            document.getElementById('bug-desc').classList.remove('border-red-500/50', 'bg-red-500/5');
+        }
+
+        function submitBugReport(e) {
+            e.preventDefault();
+            
+            const tool = document.getElementById('bug-tool').value;
+            const desc = document.getElementById('bug-desc').value;
+            const errorText = document.getElementById('bug-error');
+            const textarea = document.getElementById('bug-desc');
+
+            if (desc.trim().length < 20) {
+                errorText.classList.remove('hidden');
+                textarea.classList.add('border-red-500/50', 'bg-red-500/5');
+                return;
+            } else {
+                errorText.classList.add('hidden');
+                textarea.classList.remove('border-red-500/50', 'bg-red-500/5');
+            }
+            
+            const issueBody = `**Tool:** ${tool}\n\n**Issue Description:**\n${desc}\n\n*Reported via WOA Tools Website*`;
+            const gitHubUrl = `https://github.com/Misha803/WOA-Tools/issues/new?title=[Bug] ${encodeURIComponent(tool)}&body=${encodeURIComponent(issueBody)}`;
+            
+            window.open(gitHubUrl, '_blank');
+            closeBugModal();
+            textarea.value = ''; 
         }
 
         document.getElementById('changelog-modal').addEventListener('click', function(e) {
@@ -527,17 +688,21 @@
             grid.innerHTML = ''; 
             
             for (const tool of activeTools) {
+                const isEmerald = tool.theme === 'emerald';
+                const cardHover = isEmerald ? 'hover:border-emerald-500/30 hover:shadow-[0_8px_30px_rgba(16,185,129,0.15)]' : 'hover:border-blue-500/30 hover:shadow-[0_8px_30px_rgba(37,99,235,0.15)]';
+                const titleHover = isEmerald ? 'group-hover:text-emerald-400' : 'group-hover:text-blue-400';
+
                 const card = document.createElement('div');
                 card.id = `card-${tool.id}`;
-                card.className = 'tool-card bg-white/[0.03] backdrop-blur-xl border border-white/10 p-6 rounded-[1.5rem] flex flex-col hover:bg-white/[0.05] hover:border-blue-500/30 hover:shadow-[0_8px_30px_rgba(37,99,235,0.15)] transition-all duration-300 hover:-translate-y-1 group';
+                card.className = `tool-card bg-white/[0.03] backdrop-blur-xl border border-white/10 p-6 rounded-[1.5rem] flex flex-col hover:bg-white/[0.05] ${cardHover} transition-all duration-300 hover:-translate-y-1 group`;
                 card.dataset.category = tool.category;
                 
                 card.innerHTML = `
-                    <div class="flex justify-between items-start mb-1 gap-2">
-                        <div class="flex items-center gap-2">
-                            <h3 class="text-xl font-bold text-white tracking-tight leading-tight group-hover:text-blue-400 transition-colors duration-300">${tool.name}</h3>
-                        </div>
-                        <div id="ver-container-${tool.id}" class="flex items-center gap-2">
+                    <div class="flex flex-wrap justify-between items-start mb-2 gap-3">
+                        <h3 class="text-xl font-bold text-white tracking-tight leading-tight ${titleHover} transition-colors duration-300 flex-1 min-w-[150px] break-words" style="word-break: break-word;">
+                            ${tool.name}
+                        </h3>
+                        <div id="ver-container-${tool.id}" class="flex items-center gap-2 shrink-0">
                             <span id="ver-${tool.id}" class="text-[0.65rem] font-bold px-3 py-1 bg-white/10 text-gray-300 rounded-full border border-white/5 truncate max-w-[100px] shrink-0">...</span>
                         </div>
                     </div>
@@ -554,7 +719,7 @@
                             ${tool.description}
                         </div>
                         <div class="flex items-center justify-between mt-3 pt-3 border-t border-white/5">
-                            <button onclick="openModal('${tool.id}', '${tool.name}')" class="text-blue-400 text-xs font-semibold hover:text-blue-300 transition-colors flex items-center gap-1 group-hover:text-blue-300">
+                            <button onclick="openModal('${tool.id}', '${tool.name}')" class="text-blue-400 hover:text-blue-300 group-hover:text-blue-300 text-xs font-semibold transition-colors flex items-center gap-1">
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                                 Read Release Notes
                             </button>
@@ -625,7 +790,7 @@
                 const latestTool = validResults.reduce((prev, current) => (prev.ts > current.ts) ? prev : current);
                 const verContainer = document.getElementById(`ver-container-${latestTool.id}`);
                 const badge = document.createElement('span');
-                badge.className = "flex items-center gap-1.5 px-2 py-1 bg-blue-500/20 text-blue-300 text-[0.6rem] font-bold rounded border border-blue-500/30 whitespace-nowrap";
+                badge.className = "flex items-center gap-1.5 px-2 py-1 bg-blue-500/20 text-blue-300 border-blue-500/30 text-[0.6rem] font-bold rounded border whitespace-nowrap";
                 badge.innerHTML = `
                     <span class="relative flex h-1.5 w-1.5">
                       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
@@ -639,7 +804,7 @@
 
         document.addEventListener('DOMContentLoaded', loadTools);
 
-        // Smooth FAQ Buttery Expand & Collapse without Jumps
+        // Smooth FAQ Expand & Collapse
         document.querySelectorAll('details').forEach((el) => {
             const summary = el.querySelector('summary');
             const content = el.querySelector('summary + div');
